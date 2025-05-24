@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Last Modification Time</title>
+  <style>
+    body {
+      width: 300px;
+      padding: 10px;
+      font-size: 16px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    #lastModified {
+      margin-top: 10px;
+      padding: 10px;
+      background-color: #f5f5f5;
+      border-radius: 4px;
+    }
+
+    #timesAgo {
+      margin-top: 5px;
+      color: #666;
+      font-size: 0.9em;
+      background-color: rgba(44 255 2 / 0.1);
+      padding: 5px;
+      border-radius: 4px;
+    }
+
+    .label {
+      font-weight: bold;
+      color: #333;
+    }
+
+    .time {
+      color: #666;
+      margin-top: 5px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="label">Last Modified:</div>
+    <div id="lastModified" class="time">Loading...</div>
+    <div id="timesAgo"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+
+</html>

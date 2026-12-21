@@ -5,21 +5,31 @@ document.addEventListener('DOMContentLoaded', () => {
     // Send a message to the content script
     chrome.tabs.sendMessage(tabs[0].id, { action: 'getLastModified' }, (response) => {
       const lastModifiedElement = document.getElementById('lastModified');
+      const timesAgoElement = document.getElementById('timesAgo');
+      const dynamicNoticeElement = document.getElementById('dynamicNotice');
+      timesAgoElement.textContent = '';
+      dynamicNoticeElement.textContent = '';
+
       if (chrome.runtime.lastError) {
         lastModifiedElement.textContent = 'Error: Could not fetch last modified time';
         return;
       }
 
-      if (response?.lastModified) {
-        // Format the date nicely
-        const date = new Date(response.lastModified);
-        const formattedDate = date.toLocaleString();
-        lastModifiedElement.textContent = formattedDate;
-        const timesAgoElement = document.getElementById('timesAgo');
-        const timesAgo = new Date() - date;
-        timesAgoElement.textContent = formatTimeAgo(timesAgo);
-      } else {
+      const lastModified = response?.lastModified;
+      const date = typeof lastModified === 'string' && lastModified.trim() !== ''
+        ? new Date(lastModified)
+        : null;
+
+      if (!date || !Number.isFinite(date.getTime())) {
         lastModifiedElement.textContent = 'Not available';
+        return;
+      }
+
+      lastModifiedElement.textContent = date.toLocaleString();
+      const timesAgo = new Date() - date;
+      timesAgoElement.textContent = formatTimeAgo(timesAgo);
+      if (timesAgo >= 0 && timesAgo <= 5000) {
+        dynamicNoticeElement.textContent = 'May be dynamic';
       }
     });
   });

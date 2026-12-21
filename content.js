@@ -1,20 +1,22 @@
+function getValidLastModified(value) {
+  if (typeof value !== 'string' || value.trim() === '') {
+    return null;
+  }
+
+  return Number.isNaN(Date.parse(value)) ? null : value;
+}
+
 // Listen for messages from the popup
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-  if (request.action === 'getLastModified') {
-    // Get the last modified date from the document
-    const lastModified = document.lastModified;
-    // If there's no last modified date, try to get it from HTTP headers
-    if (!lastModified || lastModified === '') {
-      // Get the last modified date from the response headers
-      const lastModifiedHeader = document.querySelector('meta[http-equiv="last-modified"]');
-      if (lastModifiedHeader) {
-        sendResponse({ lastModified: lastModifiedHeader.content });
-      } else {
-        sendResponse({ lastModified: 'Not available' });
-      }
-    } else {
-      sendResponse({ lastModified: lastModified });
-    }
+  if (request.action !== 'getLastModified') {
+    return false;
   }
-  return true; // Required to use sendResponse asynchronously
+
+  // Prefer the document's modification time, then check its metadata.
+  const documentLastModified = getValidLastModified(document.lastModified);
+  const metaLastModified = document.querySelector('meta[http-equiv="last-modified" i]');
+  const lastModified = documentLastModified || getValidLastModified(metaLastModified?.content);
+
+  sendResponse({ lastModified });
+  return false;
 });

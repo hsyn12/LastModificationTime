@@ -31,6 +31,17 @@
       border-radius: 4px;
     }
 
+    #dynamicNotice {
+      margin-top: 5px;
+      color: #888;
+      font-size: 0.65em;
+      text-align: center;
+    }
+
+    #dynamicNotice:empty {
+      display: none;
+    }
+
     .label {
       font-weight: bold;
       color: #333;
@@ -48,6 +59,7 @@
     <div class="label">Last Modified:</div>
     <div id="lastModified" class="time">Loading...</div>
     <div id="timesAgo"></div>
+    <div id="dynamicNotice"></div>
   </div>
   <script src="popup.js"></script>
 </body>
